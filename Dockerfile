@@ -12,7 +12,9 @@ RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 # 4. Copiar e instalar SOLO dependencias de producción
 COPY requirements.txt .
-RUN pip install --no-cache-dir --only-binary :all: --require-hashes -r requirements.txt
+RUN pip install --no-cache-dir --only-binary :all: --require-hashes -r requirements.txt \
+    && pip uninstall -y pip setuptools \
+    && rm -rf /usr/local/lib/python*/ensurepip
 
 # 5. Crear un usuario sin privilegios (nunca correr como root)
 RUN useradd --create-home --uid 10001 appuser
