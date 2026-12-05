@@ -12,8 +12,8 @@ RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
 # 4. Copiar e instalar SOLO dependencias de producción
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt \
-    && pip install --no-cache-dir --upgrade "setuptools>=78.1.1" "msgpack>=1.2.3" "urllib3>=2.8.0"
+RUN pip install --no-cache-dir --only-binary :all:  -r requirements.txt \
+    && pip install --no-cache-dir --only-binary :all: --upgrade "setuptools>=78.1.1" "msgpack>=1.2.3" "urllib3>=2.8.0"
 
 # 5. Crear un usuario sin privilegios (nunca correr como root)
 RUN useradd --create-home --uid 10001 appuser
