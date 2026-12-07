@@ -1,10 +1,10 @@
-from fastapi import FastAPI                                                                                    
-  
+from fastapi import FastAPI
+
 app = FastAPI(title="DevSecOps API")
 
 @app.get("/")
 def read_root():
-    return {"message": "DevSecOps CI/CD Pipeline API", "status": "running"}                                    
+    return {"message": "DevSecOps CI/CD Pipeline API", "status": "running v2"}
 
 @app.get("/health")
 def health_check():
