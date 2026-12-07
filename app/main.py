@@ -4,8 +4,8 @@ app = FastAPI(title="DevSecOps API")
 
 @app.get("/")
 def read_root():
-    return {"message": "DevSecOps CI/CD Pipeline API", "status": "running v2"}
+    return {"message": "DevSecOps CI/CD Pipeline API", "status": "running"}
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok"}
+    return {"status": "Hi, v2 is now released"}
