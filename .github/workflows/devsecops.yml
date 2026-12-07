@@ -119,3 +119,20 @@ jobs:
               tags: |
                 ghcr.io/donketchup/devsecops-api:${{ github.sha }}
                 ghcr.io/donketchup/devsecops-api:latest
+  deploy:
+    name: Deploy to Kubernetes (k3d)
+    needs: [build-and-scan]
+    runs-on: self-hosted
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7
+
+      - name: Update image tag in deployment manifest
+        run: |
+          sed -i "s|ghcr.io/donketchup/devsecops-api:latest|ghcr.io/donketchup/devsecops-api:${{ github.sha }}|g" k8s/deployment.yaml
+
+      - name: Deploy to Kubernetes cluster
+        run: |
+          kubectl apply -f k8s/
+          kubectl rollout status deployment/devsecops-api --timeout=120s
+          kubectl get pods -o wide

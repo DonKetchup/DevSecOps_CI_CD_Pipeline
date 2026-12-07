@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: devsecops-api
-          image: devsecops-api:v1
+          image: ghcr.io/donketchup/devsecops-api:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
